@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMS Paediatrics · PG Schedule 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #2d3f6b;
+    --accent: #c8973a;
+    --cream: #faf8f4;
+    --light: #f0ede6;
+    --muted: #8a8070;
+    --text: #2a2218;
+    --border: #e2ddd4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 3rem 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 300px; height: 300px;
+    background: var(--accent);
+    opacity: 0.06;
+    border-radius: 50%;
+    transform: translate(30%, 30%);
+  }
+  .header-meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  header p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.85rem;
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  nav {
+    background: var(--navy-mid);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    padding: 1rem 1.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav button:hover { color: rgba(255,255,255,0.85); }
+  nav button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* WEEKLY ROUTINE CARD */
+  .routine-grid {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .routine-row {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    display: grid;
+    grid-template-columns: 120px 110px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  .routine-row:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 16px rgba(200,151,58,0.08);
+  }
+  .day-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .time-chip {
+    background: var(--light);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .routine-activity {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .routine-place {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--light);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    margin-bottom: 1.5rem;
+  }
+  .search-wrap input {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.84rem;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--navy); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  /* TABLE */
+  .schedule-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+  }
+  .schedule-table thead th {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 1.2rem 0.5rem;
+    text-align: left;
+  }
+  .schedule-table tbody tr {
+    background: white;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    animation: fadeUp 0.3s ease both;
+  }
+  .schedule-table tbody tr:hover {
+    box-shadow: 0 2px 20px rgba(26,39,68,0.08);
+    transform: translateY(-1px);
+  }
+  .schedule-table tbody td {
+    padding: 1rem 1.2rem;
+    font-size: 0.84rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .schedule-table tbody td:first-child {
+    border-left: 1px solid var(--border);
+    border-radius: 8px 0 0 8px;
+  }
+  .schedule-table tbody td:last-child {
+    border-right: 1px solid var(--border);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .date-cell {
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .date-day {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .topic-cell { font-weight: 500; color: var(--text); line-height: 1.4; }
+  .student-cell { color: var(--navy-mid); }
+  .teacher-cell { color: var(--muted); font-size: 0.8rem; }
+
+  /* UPCOMING BADGE */
+  .upcoming-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  /* MONTH DIVIDER */
+  .month-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+  }
+  .month-divider span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .month-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* MY ENTRIES HIGHLIGHT */
+  tr.mine td { background: #fffbf2; }
+  tr.mine td:first-child { border-left: 3px solid var(--accent); }
+
+  /* LEGEND */
+  .legend-pill {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* CALENDAR */
+  .cal-month { margin-bottom: 2.2rem; }
+  .cal-month-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cal-row {
+    display: grid;
+    grid-template-columns: 100px 95px 1fr;
+    align-items: stretch;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    animation: fadeUp 0.3s ease both;
+    transition: box-shadow 0.2s;
+  }
+  .cal-row:hover { box-shadow: 0 2px 16px rgba(26,39,68,0.08); }
+  .cal-row.today-row { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(200,151,58,0.2); }
+  .cal-date-block {
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    background: var(--light);
+  }
+  .cal-date-num { font-size: 1.3rem; font-weight: 700; color: var(--navy); line-height: 1; }
+  .cal-date-mon { font-size: 0.67rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 2px; }
+  .cal-weekday-block {
+    padding: 0.85rem 0.9rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+  .cal-weekday { font-size: 0.78rem; font-weight: 600; color: var(--navy-mid); text-transform: uppercase; letter-spacing: 0.05em; }
+  .cal-sat-num { font-size: 0.67rem; color: var(--muted); margin-top: 2px; }
+  .cal-sessions { padding: 0.65rem 1rem; display: flex; flex-direction: column; gap: 0.32rem; justify-content: center; }
+  .cal-session { display: flex; align-items: center; gap: 0.5rem; font-size: 0.81rem; flex-wrap: wrap; }
+  .cal-session-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .cal-session-time { font-size: 0.69rem; color: var(--muted); white-space: nowrap; }
+  .cal-session-name { color: var(--text); font-weight: 500; }
+  .cal-session-place { font-size: 0.68rem; color: var(--muted); background: var(--light); padding: 0.15rem 0.5rem; border-radius: 4px; white-space: nowrap; margin-left: auto; }
+
+  @media (max-width: 600px) {
+    .cal-row { grid-template-columns: 64px 72px 1fr; }
+    .cal-date-num { font-size: 1rem; }
+    .cal-session-place { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    header { padding: 2rem 1.5rem; }
+    header h1 { font-size: 1.7rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .routine-row { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+    .routine-place { grid-column: 1/-1; }
+    .schedule-table thead { display: none; }
+    .schedule-table tbody td { display: block; padding: 0.4rem 1rem; border: none; }
+    .schedule-table tbody td:first-child { padding-top: 0.9rem; border-left: none; border-radius: 8px 8px 0 0; }
+    .schedule-table tbody td:last-child { padding-bottom: 0.9rem; border-right: none; border-radius: 0 0 8px 8px; }
+    .schedule-table tbody tr { border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-meta">KIMS Karad · Department of Paediatrics</div>
+  <h1>PG Activity Schedule<br><em style="font-style:italic;opacity:0.7;font-size:1.6rem;">April – December 2026</em></h1>
+  <p style="margin-top:0.8rem;">Dr Anil D Bhoi · Professor & Head &nbsp;·&nbsp; KIMS/PED/1049/2026 &nbsp;·&nbsp; 26.03.2026</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('routine')">Weekly Routine</button>
+  <button onclick="showTab('seminars')">Seminars</button>
+  <button onclick="showTab('journal')">Journal Reading</button>
+  <button onclick="showTab('cases')">Case Presentations</button>
+  <button onclick="showTab('mine')">Dr Rhea Alex</button>
+</nav>
+
+<main>
+
+  <!-- WEEKLY ROUTINE -->
+  <div class="section active" id="routine">
+    <div class="section-header">
+      <div class="section-label">Every Week · Apr – Oct 2026</div>
+      <div class="section-title">Weekly Schedule</div>
+    </div>
+
+    <!-- Legend -->
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.8rem;">
+      <span class="legend-pill" style="background:#eef2ff;color:#3b5bdb;">Tuesday — Journal Reading</span>
+      <span class="legend-pill" style="background:#f0fdf4;color:#166534;">Thu / Fri — Seminar</span>
+      <span class="legend-pill" style="background:#fff7ed;color:#92400e;">Saturday AM — Case Presentation</span>
+      <span class="legend-pill" style="background:#fdf4ff;color:#6b21a8;">2nd Sat PM — Recent Advances</span>
+      <span class="legend-pill" style="background:#fef9c3;color:#713f12;">3rd Sat PM — Book Review</span>
+      <span class="legend-pill" style="background:#fff1f2;color:#9f1239;">4th Sat PM — Microteaching</span>
+    </div>
+
+    <div id="routine-calendar"></div>
+  </div>
+
+  <!-- SEMINARS -->
+  <div class="section" id="seminars">
+    <div class="section-header">
+      <div class="section-label">Thu & Fri · 9–10 AM · Seminar Hall</div>
+      <div class="section-title">Seminar Topics</div>
+    </div>
+    <div class="filter-bar" id="seminar-filters"></div>
+    <div class="search-wrap"><input type="text" id="seminar-search" placeholder="Search topic or doctor…" oninput="filterSeminars()"></div>
+    <table class="schedule-table" id="seminar-table">
+      <thead><tr>
+        <th>Date</th><th>Topic</th><th>PG Student</th><th>Teacher</th>
+      </tr></thead>
+      <tbody id="seminar-body"></tbody>
+    </table>
+    <div class="no-results" id="seminar-no-results" style="display:none">No results found.</div>
+  </div>
+
+  <!-- JOURNAL READING -->
+  <div class="section" id="journal">
+    <div class="section-header">
+      <div class="section-label">Tuesday · 9–10 AM · Seminar Hall</div>
+      <div class="section-title">Journal Reading</div>
+    </div>
+    <div class="search-wrap"><input type="text" id="journal-search" placeholder="Search journal or doctor…" oninput="filterJournal()"></div>
+    <table class="schedule-table" id="journal-table">
+      <thead><tr>
+        <th>Date</th><th>Journal</th><th>PG Student</th><th>Teacher</th>
+      </tr></thead>
+      <tbody id="journal-body"></tbody>
+    </table>
+    <div class="no-results" id="journal-no-results" style="display:none">No results found.</div>
+  </div>
+
+  <!-- CASE PRESENTATIONS -->
+  <div class="section" id="cases">
+    <div class="section-header">
+      <div class="section-label">Saturday · 9–10 AM · Clinic Room</div>
+      <div class="section-title">Case Presentations</div>
+    </div>
+    <table class="schedule-table" id="cases-table">
+      <thead><tr>
+        <th>Date</th><th>PG Student</th><th>Teacher</th>
+      </tr></thead>
+      <tbody id="cases-body"></tbody>
+    </table>
+  </div>
+
+  <!-- MY SCHEDULE -->
+  <div class="section" id="mine">
+    <div class="section-header">
+      <div class="section-label">Filtered View</div>
+      <div class="section-title">Dr Rhea Alex's Duties</div>
+    </div>
+    <div id="mine-content"></div>
+  </div>
+
+</main>
+
+<script>
+const today = new Date();
+today.setHours(0,0,0,0);
+
+function fmtDate(s) {
+  const d = new Date(s);
+  return d.toLocaleDateString('en-IN', { day:'2-digit', month:'short' });
+}
+function getDay(s) {
+  return new Date(s).toLocaleDateString('en-IN', { weekday:'short' });
+}
+function isUpcoming(s) {
+  const d = new Date(s); d.setHours(0,0,0,0);
+  return d >= today;
+}
+function isSoon(s) {
+  const d = new Date(s); d.setHours(0,0,0,0);
+  const diff = (d - today) / (1000*60*60*24);
+  return diff >= 0 && diff <= 14;
+}
+
+// ── DATA ──────────────────────────────────────────────────
+const seminars = [
+  {date:'2026-04-23',topic:'Bronchopulmonary Dysplasia – New definition, Pathogenesis & Long term Management',student:'Dr Neti Mahek',teacher:'Dr Anil B Bhoi'},
+  {date:'2026-04-30',topic:'IUGR/SGA',student:'Dr Isita Chatterjee',teacher:'Dr M N Karanjkar'},
+  {date:'2026-05-07',topic:'Congenital Heart Disease-Acyanotic lesions ASD, VSD, PDA & AVSD',student:'Dr Purimetla Sai Nikhitha',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-05-14',topic:'Cyanotic Congenital Heart disease- TOF, TGA, TAPVC & Hypo plastic left heart',student:'Dr Aparna Ashtankar',teacher:'Dr Sunil Lawand'},
+  {date:'2026-05-21',topic:'Pediatrics Heart Failure- Etiology, Diagnosis & Evidence-Based Management',student:'Dr P Sai Charan',teacher:'Dr Sunil Lawand'},
+  {date:'2026-05-28',topic:'Epilepsy in Children – Classification, Drug selection & Refractory Epilepsy',student:'Dr Veeresh Chittapur',teacher:'Dr Shailesh Patil'},
+  {date:'2026-06-04',topic:'Neurodegenerative disorders in children – Lysosomal Storage Disorders & Leukodystrophies',student:'Dr Saloni Jaiswal',teacher:'Dr J M Pawar'},
+  {date:'2026-06-11',topic:'Cerebral Palsy – Classification, Associated Comorbidities & Rehabilitation',student:'Dr Pooja Jadhav',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-06-18',topic:'Approach to floppy infant',student:'Dr Astha Singh',teacher:'Dr D B Potdar'},
+  {date:'2026-06-25',topic:'Bronchial Asthma – GINA guidelines, Step-Up/Step-Down therapy/Biologics',student:'Dr Sushant Chambalwar',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-07-02',topic:'Anemia in Children – Iron deficiency, Hemolytic anemias & Transfusion thresholds',student:'Dr Chava Divyashree',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-07-09',topic:'Thalassemia – Diagnosis, Transfusion protocols & HSCT',student:'Dr N Bhavnambica',teacher:'Dr Prashant Shah'},
+  {date:'2026-07-16',topic:'Acute Lymphoblastic Leukemia – Diagnosis, Risk Stratification & Chemotherapy principles',student:'Dr Neti Mahek',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-07-23',topic:'Dengue fever – WHO classification, Fluid management & Warning signs',student:'Dr Isita Chatterjee',teacher:'Dr M N Karanjkar'},
+  {date:'2026-07-30',topic:'Childhood Exanthemas – Measles, Varicella, Roseola, Rubella & Hand-foot-mouth disease',student:'Dr Purimetla Sai Nikhitha',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-08-06',topic:'Protein-Energy Malnutrition – SAM, F-75/F-100 protocols & RUTF',student:'Dr Aparna Ashtankar',teacher:'Dr Sunil Lawand'},
+  {date:'2026-08-13',topic:'Approach to jaundiced child',student:'Dr P Sai Charan',teacher:'Dr Sunil Lawand'},
+  {date:'2026-08-20',topic:'Recurrent abdominal pain',student:'Dr Veeresh Chittapur',teacher:'Dr Shailesh Patil'},
+  {date:'2026-08-27',topic:'Nephrotic syndrome – Minimal change disease, Steroid regimens & Complications',student:'Dr Saloni Jaiswal',teacher:'Dr J M Pawar'},
+  {date:'2026-09-03',topic:'Approach to hematuria in children',student:'Dr Pooja Jadhav',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-09-10',topic:'Nephrotic syndrome',student:'Dr Astha Singh',teacher:'Dr D B Potdar'},
+  {date:'2026-09-17',topic:'Type 1 Diabetes Mellitus – Diagnosis, Insulin regimens, DKA management & CGM',student:'Dr Sushant Chambalwar',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-09-24',topic:'Inborn errors of metabolism – Approach to diagnosis & Emergency Stabilization',student:'Dr Chava Divyashree',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-10-01',topic:'Interpretation and management of disorders of A-B balance',student:'Dr N Bhavnambica',teacher:'Dr Prashant Shah'},
+];
+
+const journals = [
+  {date:'2026-04-21',journal:'Indian Journal of Pediatrics',student:'Dr Rhea Alex',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-04-28',journal:'Indian Pediatrics',student:'Dr Vismay Solanki',teacher:'Dr D B Potdar'},
+  {date:'2026-05-05',journal:'Journal of Pediatric Neurosciences',student:'Dr Tej Butani',teacher:'Dr Shailesh B Patil'},
+  {date:'2026-05-12',journal:'Pediatric Clinics of North America',student:'Dr Kirthi Palaparthi',teacher:'Dr Sabu Richard Abraham'},
+  {date:'2026-05-19',journal:'Pediatric Critical Care Medicine',student:'Dr D Logesh',teacher:'Dr J M Pawar'},
+  {date:'2026-05-26',journal:'Pediatric Infectious Diseases Journal',student:'Dr Sumedh Shivayogi',teacher:'Dr M N Karanjkar'},
+  {date:'2026-06-02',journal:'Archives Diseases in Childhood',student:'Dr Pooja Pallavi',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-06-09',journal:'Pediatrics (American Academy of Pediatrics)',student:'Dr Rajeshwari Deshmukh',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-06-16',journal:'Archives Diseases in Childhood: Education Practice',student:'Dr Akshata Dhadke',teacher:'Dr Prashant Shah'},
+  {date:'2026-06-23',journal:'Archives Diseases in Childhood: Fetal and Neonatal',student:'Dr Rupesh D Mote',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-06-30',journal:'Indian Journal of Pediatrics',student:'Dr Rakshak V',teacher:'Dr Sunil G Lawand'},
+  {date:'2026-07-07',journal:'Indian Pediatrics',student:'Dr Palak Naveena',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-07-14',journal:'Journal of Pediatric Neurosciences',student:'Dr Pruthvi B Patil',teacher:'Dr J M Pawar'},
+  {date:'2026-07-21',journal:'Pediatric Clinics of North America',student:'Dr Akshata Jigasinni',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-07-28',journal:'Pediatric Critical Care Medicine',student:'Dr Soumya Rath',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-08-04',journal:'Pediatric Infectious Diseases Journal',student:'Dr Sakshi Shrivastava',teacher:'Dr Sunil Lawand'},
+  {date:'2026-08-11',journal:'Archives Diseases in Childhood',student:'Dr Rhea Alex',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-08-18',journal:'Pediatrics (American Academy of Pediatrics)',student:'Dr Vismay Solanki',teacher:'Dr Danesh B Potdar'},
+  {date:'2026-08-25',journal:'Archives Diseases in Childhood: Education Practice',student:'Dr Tej Butani',teacher:'Dr Shailesh B Patil'},
+  {date:'2026-09-01',journal:'Archives Diseases in Childhood: Fetal and Neonatal',student:'Dr Kirthi Palaparthi',teacher:'Dr Sabu Richard Abraham'},
+  {date:'2026-09-08',journal:'Indian Journal of Pediatrics',student:'Dr D Logesh',teacher:'Dr J M Pawar'},
+  {date:'2026-09-15',journal:'Indian Pediatrics',student:'Dr Sumedh Shivayogi',teacher:'Dr M N Karanjkar'},
+  {date:'2026-09-22',journal:'Journal of Pediatric Neurosciences',student:'Dr Pooja Pallavi',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-09-29',journal:'Pediatric Clinics of North America',student:'Dr Rajeshwari Deshmukh',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-10-06',journal:'Pediatric Critical Care Medicine',student:'Dr Akshata Dhadke',teacher:'Dr Prashant Shah'},
+  {date:'2026-10-13',journal:'Pediatric Infectious Diseases Journal',student:'Dr Rupesh D Mote',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-10-27',journal:'Archives Diseases in Childhood',student:'Dr Rakshak V',teacher:'Dr Sunil Lawand'},
+  {date:'2026-11-03',journal:'Pediatrics (American Academy of Pediatrics)',student:'Dr Palak Naveena',teacher:'Dr Vinod V Choudhary'},
+  {date:'2026-10-17',journal:'Archives Diseases in Childhood: Education Practice',student:'Dr Pruthvi B Patil',teacher:'Dr J M Pawar'},
+  {date:'2026-11-24',journal:'Archives Diseases in Childhood: Fetal and Neonatal',student:'Dr Akshata Jigasinni',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-12-01',journal:'Indian Journal of Pediatrics',student:'Dr Soumya Rath',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-12-08',journal:'Indian Pediatrics',student:'Dr Sakshi Shrivastava',teacher:'Dr Sunil Lawand'},
+];
+
+const cases = [
+  {date:'2026-04-25',student:'Dr Saloni Dhillon',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-05-02',student:'Dr Sahil Makhija',teacher:'Dr J M Pawar'},
+  {date:'2026-05-09',student:'Dr Shambhavee Kaushik',teacher:'Dr Vinod Choudhary'},
+  {date:'2026-05-16',student:'Dr Swapnil Mate',teacher:'Dr D B Potdar'},
+  {date:'2026-05-23',student:'Dr Mitali Mishra',teacher:'Dr M N Karanjkar'},
+  {date:'2026-05-30',student:'Dr Shivani Bhosale',teacher:'Dr (Mrs) R A Langade'},
+  {date:'2026-06-06',student:'Dr Yashasvee Gupta',teacher:'Dr Sunil Lawand'},
+  {date:'2026-06-13',student:'Dr Varshita V',teacher:'Dr Prashant Shah'},
+  {date:'2026-06-20',student:'Dr Saloni Dhillon',teacher:'Dr Anil D Bhoi'},
+  {date:'2026-06-27',student:'Dr Sahil Makhija',teacher:'Dr J M Pawar'},
+  {date:'2026-07-04',student:'Dr Yashasvee Gupta',teacher:'Dr Sunil Lawand'},
+  {date:'2026-07-11',student:'Dr Swapnil Mate',teacher:'Dr D B Potdar'},
+];
+
+// ── RENDER ────────────────────────────────────────────────
+function monthLabel(date) {
+  return new Date(date).toLocaleDateString('en-IN', { month:'long', year:'numeric' });
+}
+
+function buildRows(data, cols, bodyId, noResultsId) {
+  const tbody = document.getElementById(bodyId);
+  tbody.innerHTML = '';
+  let lastMonth = '';
+  let count = 0;
+  data.forEach((row, i) => {
+    const m = monthLabel(row.date);
+    if (m !== lastMonth) {
+      lastMonth = m;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="${cols.length}" style="padding:1.5rem 0 0.3rem;background:transparent;border:none;">
+        <div style="font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)">${m}</div>
+      </td>`;
+      tbody.appendChild(tr);
+    }
+    const tr = document.createElement('tr');
+    if (row.student === 'Dr Rhea Alex') tr.classList.add('mine');
+    const soon = isSoon(row.date);
+    tr.style.animationDelay = (i * 0.02) + 's';
+
+    let cells = cols.map(col => {
+      if (col === 'date') return `<td class="date-cell">${soon ? '<span class="upcoming-dot"></span>' : ''}${fmtDate(row.date)}<span class="date-day">${getDay(row.date)}</span></td>`;
+      if (col === 'topic') return `<td class="topic-cell">${row.topic}</td>`;
+      if (col === 'journal') return `<td class="topic-cell">${row.journal}</td>`;
+      if (col === 'student') return `<td class="student-cell">${row.student}</td>`;
+      if (col === 'teacher') return `<td class="teacher-cell">${row.teacher}</td>`;
+      return '<td></td>';
+    });
+    tr.innerHTML = cells.join('');
+    tr.dataset.search = Object.values(row).join(' ').toLowerCase();
+    tbody.appendChild(tr);
+    count++;
+  });
+  if (noResultsId) document.getElementById(noResultsId).style.display = count === 0 ? 'block' : 'none';
+}
+
+function filterSeminars() {
+  const q = document.getElementById('seminar-search').value.toLowerCase();
+  const rows = document.querySelectorAll('#seminar-body tr[data-search]');
+  let vis = 0;
+  rows.forEach(r => {
+    const show = r.dataset.search.includes(q);
+    r.style.display = show ? '' : 'none';
+    if (show) vis++;
+  });
+  document.getElementById('seminar-no-results').style.display = vis === 0 ? 'block' : 'none';
+}
+
+function filterJournal() {
+  const q = document.getElementById('journal-search').value.toLowerCase();
+  const rows = document.querySelectorAll('#journal-body tr[data-search]');
+  let vis = 0;
+  rows.forEach(r => {
+    const show = r.dataset.search.includes(q);
+    r.style.display = show ? '' : 'none';
+    if (show) vis++;
+  });
+  document.getElementById('journal-no-results').style.display = vis === 0 ? 'block' : 'none';
+}
+
+function buildMine() {
+  const myJ = journals.filter(r => r.student === 'Dr Rhea Alex');
+  let html = '';
+
+  if (myJ.length) {
+    html += `<div class="section-label" style="margin-bottom:0.8rem">Journal Reading</div>`;
+    myJ.forEach(r => {
+      const soon = isSoon(r.date);
+      html += `<div class="routine-row" style="grid-template-columns:100px 1fr auto;margin-bottom:0.5rem">
+        <div class="date-cell">${soon ? '<span class="upcoming-dot"></span>' : ''}${fmtDate(r.date)}<span class="date-day">${getDay(r.date)}</span></div>
+        <div class="topic-cell">${r.journal}</div>
+        <div class="routine-place">${r.teacher}</div>
+      </div>`;
+    });
+  }
+
+  const mySem = seminars.filter(r => r.student === 'Dr Rhea Alex');
+  if (mySem.length) {
+    html += `<div class="section-label" style="margin-top:2rem;margin-bottom:0.8rem">Seminars</div>`;
+    mySem.forEach(r => {
+      const soon = isSoon(r.date);
+      html += `<div class="routine-row" style="grid-template-columns:100px 1fr auto;margin-bottom:0.5rem">
+        <div class="date-cell">${soon ? '<span class="upcoming-dot"></span>' : ''}${fmtDate(r.date)}<span class="date-day">${getDay(r.date)}</span></div>
+        <div class="topic-cell">${r.topic}</div>
+        <div class="routine-place">${r.teacher}</div>
+      </div>`;
+    });
+  }
+
+  if (!myJ.length && !mySem.length) {
+    html = `<div class="no-results">No entries found for Dr Rhea Alex.</div>`;
+  }
+
+  document.getElementById('mine-content').innerHTML = html;
+}
+
+// ── TABS ──────────────────────────────────────────────────
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// ── INIT ──────────────────────────────────────────────────
+buildRows(seminars, ['date','topic','student','teacher'], 'seminar-body', 'seminar-no-results');
+buildRows(journals, ['date','journal','student','teacher'], 'journal-body', 'journal-no-results');
+
+// Cases table (no topic col)
+(function() {
+  const tbody = document.getElementById('cases-body');
+  let lastMonth = '';
+  cases.forEach((row, i) => {
+    const m = monthLabel(row.date);
+    if (m !== lastMonth) {
+      lastMonth = m;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="3" style="padding:1.5rem 0 0.3rem;background:transparent;border:none;"><div style="font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)">${m}</div></td>`;
+      tbody.appendChild(tr);
+    }
+    const tr = document.createElement('tr');
+    const soon = isSoon(row.date);
+    tr.style.animationDelay = (i * 0.02) + 's';
+    tr.dataset.search = Object.values(row).join(' ').toLowerCase();
+    tr.innerHTML = `
+      <td class="date-cell">${soon ? '<span class="upcoming-dot"></span>' : ''}${fmtDate(row.date)}<span class="date-day">${getDay(row.date)}</span></td>
+      <td class="student-cell">${row.student}</td>
+      <td class="teacher-cell">${row.teacher}</td>`;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ── ROUTINE CALENDAR ──────────────────────────────────────
+function buildRoutineCalendar() {
+  const container = document.getElementById('routine-calendar');
+  const start = new Date('2026-04-21'); // first Tuesday
+  const end   = new Date('2026-10-13'); // last date in timetable
+
+  // Ordinal suffix
+  function nth(n) { return ['','1st','2nd','3rd','4th','5th'][n] || n+'th'; }
+
+  // Get Nth-Saturday number within its month
+  function saturdayNum(d) {
+    let count = 0, cur = new Date(d.getFullYear(), d.getMonth(), 1);
+    while (cur <= d) { if (cur.getDay() === 6) count++; cur.setDate(cur.getDate()+1); }
+    return count;
+  }
+
+  // Colour dots
+  const DOTS = {
+    journal:   '#3b5bdb',
+    seminar:   '#166534',
+    caseAM:    '#c2410c',
+    advances:  '#6b21a8',
+    bookrev:   '#713f12',
+    microteach:'#9f1239',
+  };
+
+  // Group days by month
+  const months = {};
+  let cur = new Date(start);
+  while (cur <= end) {
+    const dow = cur.getDay(); // 0=Sun,2=Tue,4=Thu,5=Fri,6=Sat
+    if (dow === 2 || dow === 4 || dow === 5 || dow === 6) {
+      const mk = cur.toLocaleDateString('en-IN', {month:'long', year:'numeric'});
+      if (!months[mk]) months[mk] = [];
+      months[mk].push(new Date(cur));
+    }
+    cur.setDate(cur.getDate()+1);
+  }
+
+  let html = '';
+  Object.entries(months).forEach(([month, days]) => {
+    html += `<div class="cal-month"><div class="cal-month-title">${month}</div>`;
+    days.forEach((d, i) => {
+      const dow = d.getDay();
+      const isToday = d.toDateString() === today.toDateString();
+      const dateNum = d.getDate();
+      const monStr  = d.toLocaleDateString('en-IN', {month:'short'});
+      const dayName = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow];
+
+      let weekdayExtra = '';
+      let sessions = [];
+
+      if (dow === 2) { // Tuesday
+        sessions.push({dot: DOTS.journal, time:'9:00 – 10 AM', name:'Journal Reading', place:'Seminar Hall'});
+      }
+      if (dow === 4) { // Thursday
+        sessions.push({dot: DOTS.seminar, time:'9:00 – 10 AM', name:'Seminar', place:'Seminar Hall'});
+      }
+      if (dow === 5) { // Friday
+        sessions.push({dot: DOTS.seminar, time:'9:00 – 10 AM', name:'Seminar', place:'Seminar Hall'});
+      }
+      if (dow === 6) { // Saturday
+        const sn = saturdayNum(d);
+        weekdayExtra = `<div class="cal-sat-num">${nth(sn)} Saturday</div>`;
+        sessions.push({dot: DOTS.caseAM, time:'9:00 – 10 AM', name:'Case Presentation', place:'Clinic Room'});
+        if (sn === 2) sessions.push({dot: DOTS.advances,   time:'3:00 – 4 PM', name:'Recent Advances in Paediatrics', place:'Seminar Hall'});
+        if (sn === 3) sessions.push({dot: DOTS.bookrev,    time:'3:00 – 4 PM', name:'Book Review', place:'Seminar Hall'});
+        if (sn === 4) sessions.push({dot: DOTS.microteach, time:'3:00 – 4 PM', name:'Microteaching with PG Participation', place:'Seminar Hall'});
+      }
+
+      const sessHtml = sessions.map(s =>
+        `<div class="cal-session">
+          <span class="cal-session-dot" style="background:${s.dot}"></span>
+          <span class="cal-session-time">${s.time}</span>
+          <span class="cal-session-name">${s.name}</span>
+          <span class="cal-session-place">${s.place}</span>
+        </div>`
+      ).join('');
+
+      html += `<div class="cal-row${isToday ? ' today-row' : ''}" style="animation-delay:${i*0.02}s">
+        <div class="cal-date-block">
+          <div class="cal-date-num">${dateNum}</div>
+          <div class="cal-date-mon">${monStr}</div>
+        </div>
+        <div class="cal-weekday-block">
+          <div class="cal-weekday">${dayName}</div>
+          ${weekdayExtra}
+        </div>
+        <div class="cal-sessions">${sessHtml}</div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+buildRoutineCalendar();
+buildMine();
+</script>
+</body>
+</html>
